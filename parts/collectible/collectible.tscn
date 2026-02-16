@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dyu7ull7ewp27"]
+
+[ext_resource type="Script" uid="uid://c0n5nuiu482ak" path="res://parts/collectible/collectible.gd" id="1_4bk0q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e030t"]
+radius = 25.0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4bk0q"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Collectible" type="Node2D" unique_id=711919348]
+script = ExtResource("1_4bk0q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=237218082]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1678009637]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=920776825]
+shape = SubResource("CircleShape2D_e030t")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=855858136]
+replication_config = SubResource("SceneReplicationConfig_4bk0q")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

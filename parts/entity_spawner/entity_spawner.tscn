@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bqgqag0qlgktk"]
+
+[ext_resource type="Script" uid="uid://dewf2438j7fhk" path="res://parts/entity_spawner/entity_spawner.gd" id="1_42115"]
+[ext_resource type="PackedScene" uid="uid://dwd1pkseku31j" path="res://parts/enemy/enemy.tscn" id="2_4e58x"]
+
+[node name="EntitySpawner" type="Node2D" unique_id=1151141024]
+script = ExtResource("1_42115")
+entity_scene = ExtResource("2_4e58x")
+
+[node name="Positions" type="Node2D" parent="." unique_id=993921774]
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=529958513]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1898503197]
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

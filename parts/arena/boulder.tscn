@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://pxjosy63kygt"]
+
+[node name="Boulder" type="Polygon2D" unique_id=1646058217]
+color = Color(0.3137255, 0.30980393, 0.31764707, 1)
+polygon = PackedVector2Array(6, 32, -45, 19, -43, -19, 18, -33, 55, -7, 36, 22)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=862355960]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=541741196]
+polygon = PackedVector2Array(6, 32, -45, 19, -43, -19, 18, -33, 55, -7, 36, 22)

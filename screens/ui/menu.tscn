@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://5s7qk8e84lmh"]
+
+[ext_resource type="Script" uid="uid://bokdxwwb352ep" path="res://screens/ui/menu.gd" id="1_l4wkl"]
+
+[node name="Menu" type="Control" unique_id=212482689]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l4wkl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=58304267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.17000002, 0.17000002, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2081057965]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainUiContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1344845471]
+layout_mode = 2
+theme_override_constants/separation = 200
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainUiContainer" unique_id=1001603970]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "CUM ZONE"
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer/MainUiContainer" unique_id=1325487672]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainUiContainer/PanelContainer" unique_id=1156515942]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainUiContainer/PanelContainer/MarginContainer" unique_id=73240984]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainUiContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1690953175]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PlayButton" type="Button" parent="CenterContainer/MainUiContainer/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1112996492]
+layout_mode = 2
+text = "Play"
+
+[node name="IpAddressLineEdit" type="LineEdit" parent="CenterContainer/MainUiContainer/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1762816099]
+layout_mode = 2
+placeholder_text = "IP ADDRESS"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/MainUiContainer/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=29553368]
+layout_mode = 2
+text = "Exit"
+
+[node name="HighscoreLabel" type="Label" parent="CenterContainer/MainUiContainer/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1459753875]
+layout_mode = 2
+
+[node name="CreditLabel" type="Label" parent="CenterContainer/MainUiContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=681331796]
+layout_mode = 2
+text = "Made by Zalupa"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="CenterContainer/MainUiContainer/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CenterContainer/MainUiContainer/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

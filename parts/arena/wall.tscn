@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dvhox261nxa7n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xg3k"]
+size = Vector2(512, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w5mjj"]
+size = Vector2(64, 320)
+
+[node name="Wall" type="Polygon2D" unique_id=2145187537]
+color = Color(0.1764706, 0.17254902, 0.18039216, 1)
+polygon = PackedVector2Array(0, 320, 0, 0, 512, 0, 512, 64, 64, 64, 64, 320)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1073677238]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2020850070]
+position = Vector2(256, 32)
+shape = SubResource("RectangleShape2D_7xg3k")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1291104085]
+position = Vector2(32, 160)
+shape = SubResource("RectangleShape2D_w5mjj")
